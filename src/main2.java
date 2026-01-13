@@ -1,18 +1,27 @@
-public class main2 {
-    public static void main (String[] args) {
-        System.out.println("Hello");
+import java.util.Scanner;
 
-        String name = "Petya";
-        if (name.equals("Olya")) {
+public class main2546 {
 
-        }
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
-        int x = 100;
-        if (x == 100) {
-            System.out.println("X - сотка");
-        }
+        System.out.println("Здравствуйте!");
 
-        System.out.println("Bye");
+        System.out.print("Введите цену товара (в руб.): ");
+        int price = scanner.nextInt();
+
+        System.out.print("Введите вес товара (в кг.): ");
+        int weight = scanner.nextInt();
+
+        int customsFee = calculateCustoms(price, weight);
+
+        System.out.println("Размер пошлины (в руб.) составит: " + customsFee);
+    }
+
+    public static int calculateCustoms(int price, int weight) {
+        double priceFee = price * 0.01;
+        int weightFee = weight * 100;
+        return (int) (priceFee + weightFee);
     }
 }
 
